@@ -36,6 +36,8 @@ end loop;
 相对使用普通游标循环提取数据出来处理的话 会快很多.  
 原因 1 bulk collect into 到数组 可以一次型把数据提取出来,减少了循环当中PL/SQL和SQL引撑的切换时间
 
+Remember that collections are held in memory, so doing a bulk collect from a large query could cause a considerable performance problem. In actual fact you would rarely do a straight bulk collect in this manner. Instead you would limit the rows returned using the LIMIT clause and move through the data processing smaller chunks. This gives you the benefits of bulk binds, without hogging all the server memory. 
+
 原因 2 forall in ..... 也是一次型提交数据到某个地方 也同样减少了循环当中PL/SQL和SQL引撑的切换时间
 
 注意 1 数据太大 要设置合理的LIMIT 否则提取到数组的数据会爆了PGA的回话内存， 可能会被换页到磁盘
